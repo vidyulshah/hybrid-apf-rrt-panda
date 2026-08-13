@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apf-rrt-panda"
+version = "2.0.0"
+description = "Hybrid APF-guided RRT motion planning for the Franka Panda"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "matplotlib>=3.6"]
+sim = ["pybullet>=3.2.5"]
+all = ["pytest>=7.0", "pybullet>=3.2.5", "matplotlib>=3.6"]
+
+[project.scripts]
+apf-rrt = "apf_rrt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["apf_rrt*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

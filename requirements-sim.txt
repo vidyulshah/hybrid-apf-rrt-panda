@@ -1,0 +1,4 @@
+# Simulator backend. Needs a C++ toolchain on Windows when no
+# prebuilt wheel is available for your Python version.
+-r requirements.txt
+pybullet>=3.2.5
